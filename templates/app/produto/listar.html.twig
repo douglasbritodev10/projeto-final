@@ -11,6 +11,7 @@
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Imagem</th>
                 <th>Nome</th>
                 <th>Categoria</th>
                 <th>Estoque</th>
@@ -22,6 +23,13 @@
             {% for produto in produtos %}
                 <tr>
                     <td>{{ produto.id }}</td>
+                    <td>
+                        {% if produto.imagemUrl %}
+                            <img src="{{ produto.imagemUrl }}" alt="{{ produto.nome }}" width="60">
+                        {% else %}
+                            <span class="text-muted">Sem imagem</span>
+                        {% endif %}
+                    </td>
                     <td>{{ produto.nome }}</td>
                     <td>{{ produto.categoria.nome }}</td>
                     <td>{{ produto.quantidadeDisponivel }}</td>
@@ -41,7 +49,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="6">Nenhum produto cadastrado.</td>
+                    <td colspan="7">Nenhum produto cadastrado.</td>
                 </tr>
             {% endfor %}
         </tbody>

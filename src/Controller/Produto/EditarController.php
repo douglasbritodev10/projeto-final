@@ -34,6 +34,7 @@ class EditarController extends AbstractController
         $descricao = $request->request->getString('descricao');
         $categoria = $this->categoriaRepository->find($request->request->getInt('categoria'));
         $valor = $request->request->getString('valor');
+        $imagemUrl = $request->request->getString('imagem_url');
 
         if ($nome === '' || mb_strlen($nome) > 100) {
             $this->addFlash('danger', 'Informe um nome com até 100 caracteres.');
@@ -53,10 +54,17 @@ class EditarController extends AbstractController
             return $this->redirectToRoute('editar_produto', ['id' => $produto->getId()]);
         }
 
+        if ($imagemUrl !== '' && !filter_var($imagemUrl, FILTER_VALIDATE_URL)) {
+            $this->addFlash('danger', 'Informe uma URL válida para a imagem.');
+
+            return $this->redirectToRoute('editar_produto', ['id' => $produto->getId()]);
+        }
+
         $produto->setNome($nome);
         $produto->setDescricao($descricao);
         $produto->setCategoria($categoria);
         $produto->setValor($valor);
+        $produto->setImagemUrl($imagemUrl ?: null);
 
         $this->produtoRepository->salvar($produto);
 
