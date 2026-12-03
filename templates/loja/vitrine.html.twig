@@ -1,5 +1,13 @@
 {% extends 'loja/base_loja.html.twig' %}
 
 {% block conteudo %}
-    <h1>Vitrine</h1>
+    <h2 class="mb-4">Produtos</h2>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        {% for produto in produtos %}
+            {{ include('loja/_card_produto.html.twig', {produto: produto}) }}
+        {% else %}
+            <p class="text-muted">Nenhum produto cadastrado.</p>
+        {% endfor %}
+    </div>
 {% endblock %}

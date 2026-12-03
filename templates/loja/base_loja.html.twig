@@ -3,10 +3,14 @@
 {% block title %}{{ loja_nome }}{% endblock %}
 
 {% block stylesheets %}
-    <style>
-        :root { --cor-tema: #0d6efd; }
-        .btn-tema { background-color: var(--cor-tema); color: #fff; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/loja.css') }}">
 {% endblock %}
 
 {% block body %}
