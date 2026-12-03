@@ -113,3 +113,9 @@ h1, h2, h3, .titulo {
     transform: translateY(-2px);
     box-shadow: 0 .5rem 1rem rgba(180, 86, 26, .3);
 }
+
+.card-produto .badge {
+    align-self: 20px;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+}
