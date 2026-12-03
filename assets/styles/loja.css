@@ -29,3 +29,87 @@ h1, h2, h3, .titulo {
     filter: brightness(0.9);
     color: #fff;
 }
+
+/* botão desabilitado (produto esgotado) continua laranja, só que apagado */
+.btn-tema:disabled {
+    background-color: var(--cor-botao);
+    color: #fff;
+}
+
+
+/* botão de voltar para loja dentro da descrição do produto */
+
+.detalhe-voltar {
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .05em;
+}
+.detalhe-voltar:hover { color: var(--cor-tema); }
+
+.detalhe-imagem {
+    background: #fff;
+    border: 1px solid rgba(18, 11, 9, .08);
+    border-radius: .75rem;
+    padding: 1rem;
+    box-shadow: 0 .25rem 1.25rem rgba(18, 11, 9, .06);
+    overflow: hidden;
+}
+.detalhe-imagem img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: .5rem;
+    transition: transform .3s ease;
+}
+.detalhe-imagem:hover img {
+    transform: scale(1.03);
+}
+
+.detalhe-categoria {
+    display: inline-block;
+    background: var(--cor-areia);
+    color: var(--cor-botao);
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: .35rem .9rem;
+    border-radius: 50rem;
+}
+
+.detalhe-preco {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    color: var(--cor-tema);
+}
+
+.detalhe-estoque::before {
+    content: '';
+    display: inline-block;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    margin-right: .4rem;
+    background: currentColor;
+}
+
+.detalhe-descricao {
+    color: var(--cor-texto-suave);
+    border-top: 1px solid var(--cor-areia);
+    padding-top: 1rem;
+    line-height: 1.7;
+}
+
+.detalhe-botao {
+    border-radius: 50rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-weight: 700;
+    transition: transform .15s, box-shadow .15s;
+}
+.detalhe-botao:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(180, 86, 26, .3);
+}

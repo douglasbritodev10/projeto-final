@@ -1,13 +1,17 @@
 <div class="col">
     <div class="card h-100 card-produto">
-        <img src="{{ produto.imagemUrl ?: 'https://placehold.co/600x600?text=Sem+imagem' }}"
-             class="card-img-top"
-             alt="{{ produto.nome }}">
+        <a href="{{ path('loja_produto', {id: produto.id}) }}">
+            <img src="{{ produto.imagemUrl ?: 'https://placehold.co/600x600?text=Sem+imagem' }}"
+                 class="card-img-top"
+                 alt="{{ produto.nome }}">
+        </a>
         <div class="card-body d-flex flex-column">
             <small class="text-uppercase" style="color: var(--cor-texto-suave);">
                 {{ produto.categoria.nome }}
             </small>
-            <h3 class="fs-5">{{ produto.nome }}</h3>
+            <h3 class="fs-5">
+                <a href="{{ path('loja_produto', {id: produto.id}) }}" class="text-reset text-decoration-none">{{ produto.nome }}</a>
+            </h3>
             <p class="preco">R$ {{ produto.valor|number_format(2, ',', '.') }}</p>
 
             <button type="button" class="btn btn-tema w-100 mt-auto"
