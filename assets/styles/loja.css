@@ -119,3 +119,16 @@ h1, h2, h3, .titulo {
     margin-top: 1rem;
     margin-bottom: 0.75rem;
 }
+
+.menu-categorias .nav-link {
+    color: var(--cor-escura);
+}
+
+.menu-categorias .nav-link.active {
+    background-color: var(--cor-botao);
+    color: #fff;
+}
+
+.menu-categorias .nav-link:not(.active):hover {
+    color: var(--cor-botao);
+}
