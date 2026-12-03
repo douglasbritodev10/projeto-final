@@ -1,7 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
     globals:
-        loja_nome: 'Aqui é o nome da loja'
+        loja_nome: 'HDEZ sports'
 
 when@test:
     twig:

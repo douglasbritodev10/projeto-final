@@ -1,0 +1,31 @@
+:root {
+
+    --cor-tema: #E67525;
+    --cor-botao: #B4561A;
+    --cor-escura: #120B09;
+    --cor-fundo: #ffffff;
+    --cor-areia: #F2EFEA;
+    --cor-texto-suave: #5C524C;
+}
+
+body {
+    font-family: 'Barlow', sans-serif;
+    color: var(--cor-escura);
+}
+
+h1, h2, h3, .titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.btn-tema {
+    background-color: var(--cor-botao);
+    color: #fff;
+}
+
+.btn-tema:hover {
+    filter: brightness(0.9);
+    color: #fff;
+}
