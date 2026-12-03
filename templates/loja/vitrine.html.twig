@@ -3,11 +3,28 @@
 {% block conteudo %}
     <h2 class="mb-4">Produtos</h2>
 
+    <ul class="nav nav-pills menu-categorias mb-4">
+        <li class="nav-item">
+            <a class="nav-link {{ categoriaSelecionada is null ? 'active' }}"
+               href="{{ path('loja_vitrine') }}">Todas</a>
+        </li>
+        {% for categoria in categorias %}
+            <li class="nav-item">
+                <a class="nav-link {{ categoriaSelecionada and categoriaSelecionada.id == categoria.id ? 'active' }}"
+                   href="{{ path('loja_vitrine', {categoria: categoria.id}) }}">
+                    {{ categoria.nome }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
         {% for produto in produtos %}
             {{ include('loja/_card_produto.html.twig', {produto: produto}) }}
         {% else %}
-            <p class="text-muted">Nenhum produto cadastrado.</p>
+            <p class="text-muted">
+                {{ categoriaSelecionada ? 'Nenhum produto nesta categoria.' : 'Nenhum produto cadastrado.' }}
+            </p>
         {% endfor %}
     </div>
 {% endblock %}
