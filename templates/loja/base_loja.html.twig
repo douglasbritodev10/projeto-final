@@ -24,8 +24,8 @@
                     <ul class="nav nav-pills d-flex align-items-center">
                         <li class="nav-item"><a href="{{ path('loja_vitrine') }}" class="nav-link">Início</a></li>
                         <li class="nav-item">
-                            <a href="#" class="btn btn-tema ms-3">
-                                Carrinho ({{ app.session.get('carrinho', [])|length }})
+                            <a href="{{ path('loja_carrinho') }}" class="btn btn-tema ms-3">
+                                Carrinho ({{ carrinho_service.totalItens }})
                             </a>
                         </li>
                     </ul>

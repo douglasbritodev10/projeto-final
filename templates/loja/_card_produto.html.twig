@@ -23,9 +23,13 @@
             </h3>
             <p class="preco">R$ {{ produto.valor|number_format(2, ',', '.') }}</p>
 
-            <button type="button" class="btn btn-tema w-100 mt-auto" {{ produto.disponivel ? '' : 'disabled' }}>
-                {{ produto.disponivel ? 'Adicionar ao carrinho' : 'Esgotado' }}
-            </button>
+            {% if produto.disponivel %}
+                <form method="post" action="{{ path('loja_carrinho_adicionar', {id: produto.id}) }}" class="mt-auto">
+                    <button type="submit" class="btn btn-tema w-100">Adicionar ao carrinho</button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-tema w-100 mt-auto" disabled>Esgotado</button>
+            {% endif %}
         </div>
     </div>
 </div>

@@ -2,6 +2,7 @@ twig:
     file_name_pattern: '*.twig'
     globals:
         loja_nome: 'HDEZ sports'
+        carrinho_service: '@App\Service\CarrinhoService'
 
 when@test:
     twig:
