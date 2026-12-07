@@ -34,13 +34,17 @@
                 <p class="detalhe-descricao my-4">{{ produto.descricao|nl2br }}</p>
             {% endif %}
 
-            <button
-                type="button"
-                class="btn btn-tema btn-lg w-100 detalhe-botao"
-                {% if produto.quantidadeDisponivel == 0 %}disabled{% endif %}
-            >
-                Adicionar ao carrinho
-            </button>
+            {% if produto.disponivel %}
+                <form method="post" action="{{ path('loja_carrinho_adicionar', {id: produto.id}) }}" class="d-flex gap-2">
+                    <input type="number" name="quantidade" value="1" min="1" max="{{ produto.quantidadeDisponivel }}"
+                           class="form-control form-control-lg" style="max-width: 110px;">
+                    <button type="submit" class="btn btn-tema btn-lg flex-grow-1 detalhe-botao">
+                        Adicionar ao carrinho
+                    </button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-tema btn-lg w-100 detalhe-botao" disabled>Esgotado</button>
+            {% endif %}
         </div>
     </div>
 {% endblock %}
