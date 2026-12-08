@@ -1,0 +1,59 @@
+{% extends 'loja/base_loja.html.twig' %}
+
+{% block title %}Pedido #{{ pedido.id }} - {{ loja_nome }}{% endblock %}
+
+{% block conteudo %}
+    <div class="alert alert-success">
+        <h1 class="h3">Obrigado pela compra!</h1>
+        Seu pedido <strong>#{{ pedido.id }}</strong> foi recebido em {{ pedido.criadoEm|date('d/m/Y H:i') }}.
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <h5>Entrega para</h5>
+            {{ pedido.cliente.nome }}<br>
+            {{ pedido.cliente.email }}<br>
+            {{ pedido.cliente.telefone }}
+        </div>
+        <div class="col-md-4">
+            <h5>Endereço</h5>
+            {{ pedido.endereco.logradouro }}, {{ pedido.endereco.numero }}
+            {% if pedido.endereco.complemento %} - {{ pedido.endereco.complemento }}{% endif %}<br>
+            {{ pedido.endereco.bairro }} - {{ pedido.endereco.cidade }}/{{ pedido.endereco.estado }}<br>
+            CEP {{ pedido.endereco.cep }}
+        </div>
+        <div class="col-md-4">
+            <h5>Pagamento</h5>
+            {{ pedido.formaPagamento|upper }}
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Valor unitário</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in pedido.itens %}
+                <tr>
+                    <td>{{ item.produto.nome }}</td>
+                    <td>{{ item.quantidade }}</td>
+                    <td>R$ {{ (item.valorUnitario / 100)|number_format(2, ',', '.') }}</td>
+                    <td>R$ {{ (item.valorUnitario * item.quantidade / 100)|number_format(2, ',', '.') }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3" class="text-end">Total</th>
+                <th>R$ {{ (pedido.valorTotal / 100)|number_format(2, ',', '.') }}</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="{{ path('loja_vitrine') }}" class="btn btn-tema">Continuar comprando</a>
+{% endblock %}

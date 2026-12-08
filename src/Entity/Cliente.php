@@ -33,9 +33,16 @@ class Cliente
     #[ORM\OneToMany(targetEntity: Endereco::class, mappedBy: 'cliente', orphanRemoval: true)]
     private Collection $enderecos;
 
+    /**
+     * @var Collection<int, Pedido>
+     */
+    #[ORM\OneToMany(targetEntity: Pedido::class, mappedBy: 'cliente')]
+    private Collection $pedidos;
+
     public function __construct()
     {
         $this->enderecos = new ArrayCollection();
+        $this->pedidos = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -115,6 +122,36 @@ class Cliente
             // set the owning side to null (unless already changed)
             if ($endereco->getCliente() === $this) {
                 $endereco->setCliente(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pedido>
+     */
+    public function getPedidos(): Collection
+    {
+        return $this->pedidos;
+    }
+
+    public function addPedido(Pedido $pedido): static
+    {
+        if (!$this->pedidos->contains($pedido)) {
+            $this->pedidos->add($pedido);
+            $pedido->setCliente($this);
+        }
+
+        return $this;
+    }
+
+    public function removePedido(Pedido $pedido): static
+    {
+        if ($this->pedidos->removeElement($pedido)) {
+            // set the owning side to null (unless already changed)
+            if ($pedido->getCliente() === $this) {
+                $pedido->setCliente(null);
             }
         }
 
