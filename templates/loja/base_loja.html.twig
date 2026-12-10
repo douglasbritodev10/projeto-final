@@ -2,17 +2,6 @@
 
 {% block title %}{{ loja_nome }}{% endblock %}
 
-{% block stylesheets %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('styles/loja.css') }}">
-{% endblock %}
-
 {% block body %}
     <div class="d-flex flex-column min-vh-100">
         <div class="border-bottom mb-2">
@@ -21,8 +10,12 @@
                     <a href="{{ path('loja_vitrine') }}" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
                         <span class="fs-4">{{ loja_nome }}</span>
                     </a>
-                    <ul class="nav nav-pills d-flex align-items-center">
+                    <ul class="nav nav-pills d-flex align-items-center menu-topo">
                         <li class="nav-item"><a href="{{ path('loja_vitrine') }}" class="nav-link">Início</a></li>
+                        {# Só o lojista logado vê o atalho para o painel #}
+                        {% if is_granted('ROLE_USER') %}
+                            <li class="nav-item"><a href="{{ path('app') }}" class="nav-link">Painel</a></li>
+                        {% endif %}
                         <li class="nav-item">
                             <a href="{{ path('loja_carrinho') }}" class="btn btn-tema ms-3">
                                 Carrinho ({{ carrinho_service.totalItens }})

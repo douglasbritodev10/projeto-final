@@ -1,0 +1,92 @@
+{% extends 'loja/base_loja.html.twig' %}
+
+{% block title %}Checkout - {{ loja_nome }}{% endblock %}
+
+{% block conteudo %}
+    <h1 class="mb-4">Checkout</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <form method="post" action="{{ path('loja_checkout_finalizar') }}">
+                <h2 class="h5 mb-3">Seus dados</h2>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="nome" class="form-label">Nome completo *</label>
+                        <input type="text" id="nome" name="nome" class="form-control" required maxlength="100" value="{{ dados.nome ?? '' }}">
+                    </div>
+                    <div class="col-md-7 mb-3">
+                        <label for="email" class="form-label">E-mail *</label>
+                        <input type="email" id="email" name="email" class="form-control" required maxlength="255" value="{{ dados.email ?? '' }}">
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label for="telefone" class="form-label">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" class="form-control" maxlength="20" value="{{ dados.telefone ?? '' }}">
+                    </div>
+                </div>
+
+                <h2 class="h5 mb-3 mt-2">Endereço de entrega</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="cep" class="form-label">CEP *</label>
+                        <input type="text" id="cep" name="cep" class="form-control" required maxlength="9" placeholder="00000-000" value="{{ dados.cep ?? '' }}">
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label for="logradouro" class="form-label">Logradouro *</label>
+                        <input type="text" id="logradouro" name="logradouro" class="form-control" required maxlength="150" value="{{ dados.logradouro ?? '' }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="numero" class="form-label">Número *</label>
+                        <input type="text" id="numero" name="numero" class="form-control" required maxlength="10" value="{{ dados.numero ?? '' }}">
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label for="complemento" class="form-label">Complemento</label>
+                        <input type="text" id="complemento" name="complemento" class="form-control" maxlength="100" value="{{ dados.complemento ?? '' }}">
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label for="bairro" class="form-label">Bairro *</label>
+                        <input type="text" id="bairro" name="bairro" class="form-control" required maxlength="100" value="{{ dados.bairro ?? '' }}">
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label for="cidade" class="form-label">Cidade *</label>
+                        <input type="text" id="cidade" name="cidade" class="form-control" required maxlength="100" value="{{ dados.cidade ?? '' }}">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label for="estado" class="form-label">UF *</label>
+                        <input type="text" id="estado" name="estado" class="form-control text-uppercase" required maxlength="2" placeholder="ES" value="{{ dados.estado ?? '' }}">
+                    </div>
+                </div>
+
+                <h2 class="h5 mb-3 mt-2">Forma de pagamento *</h2>
+                {% for valor, rotulo in {pix: 'PIX', cartao: 'Cartão', boleto: 'Boleto'} %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="forma_pagamento" id="pagamento_{{ valor }}" value="{{ valor }}" required
+                               {% if (dados.forma_pagamento ?? '') == valor %}checked{% endif %}>
+                        <label class="form-check-label" for="pagamento_{{ valor }}">{{ rotulo }}</label>
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-tema btn-lg w-100 mt-4">Finalizar compra</button>
+            </form>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Resumo do pedido</h2>
+                    {% for linha in linhas %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>{{ linha.quantidade }}× {{ linha.produto.nome }}</span>
+                            <span class="text-nowrap ms-2">R$ {{ linha.subtotal|number_format(2, ',', '.') }}</span>
+                        </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>R$ {{ total|number_format(2, ',', '.') }}</span>
+                    </div>
+                    <a href="{{ path('loja_carrinho') }}" class="d-block mt-3">← Voltar ao carrinho</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

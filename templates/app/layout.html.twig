@@ -4,15 +4,16 @@
     <div class="border-bottom mb-2">
         <div class="container">
             <header class="d-flex flex-wrap justify-content-center align-items-center py-3">
-                <a href="{{ path('app') }}" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
-                    <img class="me-2" src="{{ asset('images/logotipo.svg') }}" width="53">
-                    <span class="fs-4">MS Code - Estoque</span>
+                <a href="{{ path('app') }}" class="d-flex align-items-baseline mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                    <span class="fs-4">{{ loja_nome }}</span>
+                    <small class="ms-2 text-uppercase painel-selo">Painel</small>
                 </a>
-                <ul class="nav nav-pills d-flex align-items-center">
+                <ul class="nav nav-pills d-flex align-items-center menu-topo">
                     <li class="nav-item"><a href="{{ path('app') }}" class="nav-link">Início</a></li>
                     <li class="nav-item"><a href="{{ path('listar_produtos') }}" class="nav-link">Produtos</a></li>
                     <li class="nav-item"><a href="{{ path('listar_categorias') }}" class="nav-link">Categorias</a></li>
                     <li class="nav-item"><a href="{{ path('listar_pedidos') }}" class="nav-link">Pedidos</a></li>
+                    <li class="nav-item"><a href="{{ path('loja_vitrine') }}" class="nav-link">Ver loja</a></li>
                     <li class="nav-item"><a href="{{ path('app_logout') }}" class="btn btn-outline-danger m-0 ms-4">Sair</a></li>
                 </ul>
             </header>
