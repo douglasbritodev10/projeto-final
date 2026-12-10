@@ -44,8 +44,9 @@ class FinalizarController extends AbstractController
         $erro = $this->validar($dados);
         if ($erro !== null) {
             $this->addFlash('danger', $erro);
+            $request->getSession()->set('checkout_dados', $dados);
 
-            return $this->redirect($request->headers->get('referer') ?: $this->generateUrl('loja_carrinho'));
+            return $this->redirectToRoute('loja_checkout');
         }
 
         // 1. Conferir se ainda tem estoque de todos os itens
