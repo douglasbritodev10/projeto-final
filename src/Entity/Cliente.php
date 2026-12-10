@@ -55,7 +55,7 @@ class Cliente
         return $this->nome;
     }
 
-    public function setNome(string $nome): static
+    public function setNome(string $nome): self
     {
         $this->nome = $nome;
 
@@ -67,7 +67,7 @@ class Cliente
         return $this->email;
     }
 
-    public function setEmail(string $email): static
+    public function setEmail(string $email): self
     {
         $this->email = $email;
 
@@ -79,7 +79,7 @@ class Cliente
         return $this->telefone;
     }
 
-    public function setTelefone(?string $telefone): static
+    public function setTelefone(?string $telefone): self
     {
         $this->telefone = $telefone;
 
@@ -91,7 +91,7 @@ class Cliente
         return $this->dataCadastro;
     }
 
-    public function setDataCadastro(\DateTimeImmutable $dataCadastro): static
+    public function setDataCadastro(\DateTimeImmutable $dataCadastro): self
     {
         $this->dataCadastro = $dataCadastro;
 
@@ -106,7 +106,7 @@ class Cliente
         return $this->enderecos;
     }
 
-    public function addEndereco(Endereco $endereco): static
+    public function addEndereco(Endereco $endereco): self
     {
         if (!$this->enderecos->contains($endereco)) {
             $this->enderecos->add($endereco);
@@ -116,7 +116,7 @@ class Cliente
         return $this;
     }
 
-    public function removeEndereco(Endereco $endereco): static
+    public function removeEndereco(Endereco $endereco): self
     {
         if ($this->enderecos->removeElement($endereco)) {
             // set the owning side to null (unless already changed)
@@ -136,7 +136,7 @@ class Cliente
         return $this->pedidos;
     }
 
-    public function addPedido(Pedido $pedido): static
+    public function addPedido(Pedido $pedido): self
     {
         if (!$this->pedidos->contains($pedido)) {
             $this->pedidos->add($pedido);
@@ -146,7 +146,7 @@ class Cliente
         return $this;
     }
 
-    public function removePedido(Pedido $pedido): static
+    public function removePedido(Pedido $pedido): self
     {
         if ($this->pedidos->removeElement($pedido)) {
             // set the owning side to null (unless already changed)
