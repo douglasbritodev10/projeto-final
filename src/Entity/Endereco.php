@@ -48,7 +48,7 @@ class Endereco
         return $this->cep;
     }
 
-    public function setCep(string $cep): static
+    public function setCep(string $cep): self
     {
         $this->cep = $cep;
 
@@ -60,7 +60,7 @@ class Endereco
         return $this->logradouro;
     }
 
-    public function setLogradouro(string $logradouro): static
+    public function setLogradouro(string $logradouro): self
     {
         $this->logradouro = $logradouro;
 
@@ -72,7 +72,7 @@ class Endereco
         return $this->numero;
     }
 
-    public function setNumero(string $numero): static
+    public function setNumero(string $numero): self
     {
         $this->numero = $numero;
 
@@ -84,7 +84,7 @@ class Endereco
         return $this->complemento;
     }
 
-    public function setComplemento(?string $complemento): static
+    public function setComplemento(?string $complemento): self
     {
         $this->complemento = $complemento;
 
@@ -96,7 +96,7 @@ class Endereco
         return $this->bairro;
     }
 
-    public function setBairro(string $bairro): static
+    public function setBairro(string $bairro): self
     {
         $this->bairro = $bairro;
 
@@ -108,7 +108,7 @@ class Endereco
         return $this->cidade;
     }
 
-    public function setCidade(string $cidade): static
+    public function setCidade(string $cidade): self
     {
         $this->cidade = $cidade;
 
@@ -120,7 +120,7 @@ class Endereco
         return $this->estado;
     }
 
-    public function setEstado(string $estado): static
+    public function setEstado(string $estado): self
     {
         $this->estado = $estado;
 
@@ -132,7 +132,7 @@ class Endereco
         return $this->cliente;
     }
 
-    public function setCliente(?Cliente $cliente): static
+    public function setCliente(?Cliente $cliente): self
     {
         $this->cliente = $cliente;
 
