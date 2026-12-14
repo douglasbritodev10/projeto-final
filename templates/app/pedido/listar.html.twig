@@ -5,7 +5,7 @@
 {% block conteudo %}
     <h1>Pedidos</h1>
 
-    <table class="table mt-3">
+    <table class="table align-middle tabela-painel mt-3">
         <thead>
             <tr>
                 <th>Número</th>
@@ -25,7 +25,7 @@
                     <td>{{ pedido.formaPagamento|upper }}</td>
                     <td>R$ {{ (pedido.valorTotal / 100)|number_format(2, ',', '.') }}</td>
                     <td>
-                        <a href="{{ path('detalhe_pedido', {id: pedido.id}) }}" class="btn btn-sm btn-outline-primary">Ver detalhes</a>
+                        <a href="{{ path('detalhe_pedido', {id: pedido.id}) }}" class="btn btn-sm btn-outline-tema">Ver detalhes</a>
                     </td>
                 </tr>
             {% else %}

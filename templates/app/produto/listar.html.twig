@@ -7,7 +7,7 @@
 
     <a href="{{ path('cadastrar_produto') }}" class="btn btn-tema mb-3">Novo produto</a>
 
-    <table class="table">
+    <table class="table align-middle tabela-painel">
         <thead>
             <tr>
                 <th>ID</th>
@@ -25,7 +25,7 @@
                     <td>{{ produto.id }}</td>
                     <td>
                         {% if produto.imagemUrl %}
-                            <img src="{{ produto.imagemUrl }}" alt="{{ produto.nome }}" width="60">
+                            <img src="{{ produto.imagemUrl }}" alt="{{ produto.nome }}" width="60" height="60" class="painel-miniatura">
                         {% else %}
                             <span class="text-muted">Sem imagem</span>
                         {% endif %}
@@ -36,12 +36,12 @@
                     <td>R$ {{ produto.valor|number_format(2, ',', '.') }}</td>
                     <td>
                         <form action="{{ path('adicionar_produto', {id: produto.id}) }}" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-success">+1</button>
+                            <button type="submit" class="btn btn-sm btn-outline-tema">+1</button>
                         </form>
                         <form action="{{ path('vender_produto', {id: produto.id}) }}" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-warning">Vender</button>
+                            <button type="submit" class="btn btn-sm btn-outline-tema">Vender</button>
                         </form>
-                        <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-sm btn-outline-tema">Editar</a>
                         <form action="{{ path('remover_produto', {id: produto.id}) }}" method="POST" class="d-inline" onsubmit="return confirm('Deseja excluir este produto?')">
                             <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
                         </form>
