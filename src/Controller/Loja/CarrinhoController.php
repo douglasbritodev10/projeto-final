@@ -25,6 +25,7 @@ class CarrinhoController extends AbstractController
         ]);
     }
 
+
     #[Route('/carrinho/adicionar/{id}', name: 'loja_carrinho_adicionar', requirements: ['id' => '\d+'], methods: 'POST')]
     public function adicionar(Produto $produto, Request $request): Response
     {

@@ -45,6 +45,11 @@
             {% else %}
                 <button type="button" class="btn btn-tema btn-lg w-100 detalhe-botao" disabled>Esgotado</button>
             {% endif %}
+
+            {# Atalho só para o lojista logado: abre a edição no painel #}
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-outline-secondary mt-3">Editar produto</a>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

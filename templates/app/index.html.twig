@@ -1,7 +1,39 @@
 {% extends 'app/layout.html.twig' %}
 
-{% block title %}Painel{% endblock %}
+{% block title %}Painel - {{ loja_nome }}{% endblock %}
 
 {% block conteudo %}
-    <h1>Bem-vindo, {{ app.user.email }}!</h1>
+    <h2 class="mb-1">Painel</h2>
+    <p class="text-body-secondary mb-4">Bem-vindo, {{ app.user.email }}!</p>
+
+    {# Atalhos para cada área do painel, no mesmo estilo dos cards da loja #}
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+            <div class="card painel-card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="h5">Produtos</h3>
+                    <p class="text-body-secondary flex-grow-1">Cadastre, edite e controle o estoque dos produtos.</p>
+                    <a href="{{ path('listar_produtos') }}" class="btn btn-tema align-self-start">Ver produtos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card painel-card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="h5">Categorias</h3>
+                    <p class="text-body-secondary flex-grow-1">Organize os produtos que aparecem no filtro da vitrine.</p>
+                    <a href="{{ path('listar_categorias') }}" class="btn btn-tema align-self-start">Ver categorias</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card painel-card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="h5">Pedidos</h3>
+                    <p class="text-body-secondary flex-grow-1">Acompanhe os pedidos feitos pelos clientes na loja.</p>
+                    <a href="{{ path('listar_pedidos') }}" class="btn btn-tema align-self-start">Ver pedidos</a>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
