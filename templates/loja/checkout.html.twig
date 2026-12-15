@@ -57,13 +57,38 @@
                 </div>
 
                 <h2 class="h5 mb-3 mt-2">Forma de pagamento *</h2>
-                {% for valor, rotulo in {pix: 'PIX', cartao: 'Cartão', boleto: 'Boleto'} %}
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="forma_pagamento" id="pagamento_{{ valor }}" value="{{ valor }}" required
-                               {% if (dados.forma_pagamento ?? '') == valor %}checked{% endif %}>
-                        <label class="form-check-label" for="pagamento_{{ valor }}">{{ rotulo }}</label>
-                    </div>
-                {% endfor %}
+                {# cada forma de pagamento vira um card clicável; o "value" precisa bater com FORMAS_PAGAMENTO do FinalizarController #}
+                {% set formasPagamento = {
+                    pix: {rotulo: 'PIX', descricao: 'Pague pelo app do seu banco com QR Code', selo: 'Mais rápido'},
+                    cartao: {rotulo: 'Cartão de crédito', descricao: 'Visa, Mastercard, Elo e outras bandeiras', selo: null},
+                    boleto: {rotulo: 'Boleto', descricao: 'Compensação em até 3 dias úteis', selo: null},
+                } %}
+                <div class="row g-3">
+                    {% for valor, forma in formasPagamento %}
+                        <div class="col-md-4">
+                            {# btn-check esconde a bolinha do radio, mas ele continua funcionando (inclusive no teclado) #}
+                            <input class="btn-check" type="radio" name="forma_pagamento" id="pagamento_{{ valor }}" value="{{ valor }}" required autocomplete="off"
+                                   {% if (dados.forma_pagamento ?? '') == valor %}checked{% endif %}>
+                            <label class="pagamento-opcao" for="pagamento_{{ valor }}">
+                                <span class="pagamento-icone">
+                                    {# ícones em SVG simples, no traço da cor do tema #}
+                                    {% if valor == 'pix' %}
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8 12h8"/></svg>
+                                    {% elseif valor == 'cartao' %}
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+                                    {% else %}
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12M8 6v12M11 6v12M13 6v12M16 6v12M19 6v12"/></svg>
+                                    {% endif %}
+                                </span>
+                                <span class="pagamento-nome">{{ forma.rotulo }}</span>
+                                <span class="pagamento-descricao">{{ forma.descricao }}</span>
+                                {% if forma.selo %}
+                                    <span class="pagamento-selo">{{ forma.selo }}</span>
+                                {% endif %}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
 
                 <button type="submit" class="btn btn-tema btn-lg w-100 mt-4">Finalizar compra</button>
             </form>
