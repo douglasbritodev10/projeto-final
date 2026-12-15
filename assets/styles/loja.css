@@ -201,3 +201,91 @@ h1, h2, h3, .titulo {
     background: #fff;
     border: 1px solid rgba(18, 11, 9, .08);
 }
+
+/*  Checkout: forma de pagamento em cards */
+
+/* card de cada forma de pagamento (o label do radio) */
+.pagamento-opcao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 2px solid var(--cor-areia);
+    border-radius: .75rem;
+    background: var(--cor-fundo);
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.pagamento-opcao:hover {
+    border-color: #d9d2c9;
+    box-shadow: 0 4px 14px rgba(18, 11, 9, .08);
+    transform: translateY(-2px);
+}
+
+/* card escolhido: o "+" pega o label logo depois do radio marcado */
+.btn-check:checked + .pagamento-opcao {
+    border-color: var(--cor-tema);
+    background: #fdf4ec;
+    box-shadow: 0 4px 14px rgba(230, 117, 37, .18);
+}
+
+/* bolinha com ✓ no canto do card escolhido */
+.btn-check:checked + .pagamento-opcao::after {
+    content: "✓";
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--cor-tema);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* contorno para quem navega pelo teclado (acessibilidade) */
+.btn-check:focus-visible + .pagamento-opcao {
+    outline: 3px solid rgba(230, 117, 37, .4);
+    outline-offset: 2px;
+}
+
+.pagamento-icone svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--cor-tema);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagamento-nome {
+    font-weight: 700;
+    color: var(--cor-escura);
+}
+
+.pagamento-descricao {
+    font-size: .85rem;
+    color: var(--cor-texto-suave);
+}
+
+/* selo de destaque, ex.: "Mais rápido" no PIX */
+.pagamento-selo {
+    align-self: flex-start;
+    margin-top: .35rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    background: var(--cor-escura);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
