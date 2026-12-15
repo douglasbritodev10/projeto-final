@@ -143,10 +143,61 @@ h1, h2, h3, .titulo {
     color: var(--cor-botao);
 }
 
-/* etiqueta "Painel" ao lado do nome da loja */
+/* logo no lugar do nome da loja: só a altura, para não distorcer */
+.logo-loja {
+    height: 56px;
+    width: auto;
+}
+
+/* etiqueta "Painel" ao lado da logo */
 .painel-selo {
     color: var(--cor-botao);
     font-weight: 700;
     letter-spacing: .08em;
     font-size: .75rem;
+}
+
+/* ---------- Painel ---------- */
+
+/* botão vazado na cor da marca (Editar, Voltar, +1...) */
+.btn-outline-tema {
+    color: var(--cor-botao);
+    border-color: var(--cor-botao);
+    background-color: transparent;
+}
+.btn-outline-tema:hover,
+.btn-outline-tema:focus-visible {
+    background-color: var(--cor-botao);
+    border-color: var(--cor-botao);
+    color: #fff;
+}
+
+/* cards de atalho da página inicial, com a mesma borda e sombra da foto do produto */
+.painel-card {
+    border: 1px solid rgba(18, 11, 9, .08);
+    border-radius: .75rem;
+    box-shadow: 0 .25rem 1.25rem rgba(18, 11, 9, .06);
+    transition: transform .15s, box-shadow .15s;
+}
+.painel-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1.25rem rgba(18, 11, 9, .1);
+}
+
+/* cabeçalho das tabelas no estilo da etiqueta de categoria da loja */
+.tabela-painel thead th {
+    background-color: var(--cor-areia);
+    color: var(--cor-texto-suave);
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+/* miniatura do produto na listagem */
+.painel-miniatura {
+    object-fit: contain;
+    border-radius: .5rem;
+    background: #fff;
+    border: 1px solid rgba(18, 11, 9, .08);
 }
